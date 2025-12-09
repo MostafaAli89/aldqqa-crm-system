@@ -55,6 +55,11 @@ export default function Page() {
               type="text"
               required
               value={username}
+              // Temporary: suppress hydration warnings caused by third-party
+              // browser extensions or injected attributes. This avoids the
+              // console error while we identify and remove the root cause.
+              // Remove this prop after resolving the injection issue.
+              suppressHydrationWarning
               onChange={(e) => setUsername(e.target.value)}
               placeholder="ادخل اسم المستخدم"
               className="w-full px-4 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#4a919e]"
@@ -68,6 +73,7 @@ export default function Page() {
               type="password"
               required
               value={password}
+              suppressHydrationWarning
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               className="w-full px-4 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#4a919e]"
@@ -81,6 +87,9 @@ export default function Page() {
           <div>
             <button
               type="submit"
+              // suppressHydrationWarning added to avoid console hydration
+              // mismatch noise while diagnosing third-party DOM injections.
+              suppressHydrationWarning
               className="w-full py-2 px-4 bg-[#212e53] hover:bg-[#4a919e] text-white font-medium rounded-lg transition-colors"
             >
               تسجيل الدخول
